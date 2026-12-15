@@ -151,6 +151,7 @@ RUN set -eux; \
     find /etc/profile.d -mindepth 1 ! -name 'container.sh' -exec rm -rf {} + && \
     nfx build log image && \
     cp /usr/src/build_image/CHANGELOG.md /container/build/"${IMAGE_DIR}"/CHANGELOG.md && \
+    cp /usr/src/build_image/LICENSE /container/build/"${IMAGE_DIR}"/LICENSE && \
     ln -snf /usr/share/zoneinfo/${TIMEZONE} /etc/localtime && \
     rm -rf /etc/timezone && \
     echo "${TIMEZONE}" > /etc/timezone && \
